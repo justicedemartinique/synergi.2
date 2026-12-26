@@ -1,0 +1,19 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SYNERGI.2 RP | Intranet</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap"><link rel="stylesheet" href="style.css">
+<header><b>SYNERGI.2</b><span>Gestion de crise, Martinique · simulation de jeu de rôle non officielle</span><button id="out" hidden>Déconnexion</button></header>
+<p id="info" role="status"></p>
+<section id="auth" class="card"><h1>Connexion au COD</h1>
+<input id="email" type="email" placeholder="Adresse e-mail"><input id="pass" type="password" placeholder="Mot de passe (8 caractères minimum)">
+<button id="login">Se connecter</button><hr><h2>Créer un compte</h2>
+<input id="pseudo" maxlength="40" placeholder="Nom de personnage"><select id="service"><option>Préfecture<option>SIDPC<option>SDIS<option>SAMU<option>Police<option>Gendarmerie<option>Mairie<option>COZ<option>COGIC</select><button id="signup">Demander un compte</button></section>
+<div id="app" hidden>
+<nav><button data-v="board">Tableau de bord</button><button data-v="journal">Main courante</button><button data-v="means">Moyens</button><button data-v="admin" id="tabAdmin" hidden>Administration</button></nav>
+<label class="pick">Événement suivi <select id="event"></select></label>
+<main>
+<section id="board"><div id="stats"></div><div class="card"><h2>Point de situation</h2><button id="sit">Générer</button><textarea id="report" rows="12" readonly></textarea></div></section>
+<section id="journal" hidden><div class="card"><select id="prio"><option>Information<option>Important<option>Urgent</select><select id="cat"><option>Situation<option>Demande de moyens<option>Décision<option>Bilan</select><textarea id="body" rows="3" maxlength="2000" placeholder="Faits, demande ou décision"></textarea><button id="send">Ajouter</button></div><div id="log"></div></section>
+<section id="means" hidden><div class="card"><input id="mname" maxlength="80" placeholder="Ex. : 2 VSAV"><button id="madd">Ajouter le moyen</button></div><div id="mlist"></div></section>
+<section id="admin" hidden><div class="card"><h2>Événements</h2><input id="ename" maxlength="80" placeholder="Nom de l’événement"><button id="eadd">Ouvrir</button><p>Statut de l’événement suivi <select id="status"><option>En cours<option>Maîtrisé<option>Clos</select></p></div><div class="card"><h2>Comptes</h2><div id="users"></div></div></section>
+</main></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="app.js"></script>
